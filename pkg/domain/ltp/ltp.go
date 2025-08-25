@@ -4,5 +4,5 @@ package ltp
 type PairLTP struct {
 	Pair      string  `json:"pair"`
 	Amount    float64 `json:"amount"`
-	Timestamp int64   `json:"timestamp"`
+	Timestamp string  `json:"timestamp"`
 }

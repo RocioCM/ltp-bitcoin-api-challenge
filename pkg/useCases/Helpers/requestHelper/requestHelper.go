@@ -1,10 +1,11 @@
 package requestHelper
 
 import (
+	"io"
 	"net/http"
 )
 
-func GetRequest(url string) (*http.Response, int) {
+func GetRequest(url string) ([]byte, int) {
 	client := &http.Client{}
 	req, err := http.NewRequest(http.MethodGet, url, nil)
 	if err != nil {
@@ -13,8 +14,15 @@ func GetRequest(url string) (*http.Response, int) {
 	req.Header.Set("Content-Type", "application/json")
 
 	result, err := client.Do(req)
+	if err != nil || result == nil {
+		return nil, http.StatusInternalServerError
+	}
+
+	defer result.Body.Close()
+	body, err := io.ReadAll(result.Body)
 	if err != nil {
 		return nil, http.StatusInternalServerError
 	}
-	return result, http.StatusOK
+
+	return body, http.StatusOK
 }
