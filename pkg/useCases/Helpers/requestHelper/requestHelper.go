@@ -6,14 +6,15 @@ import (
 )
 
 func GetRequest(url string) ([]byte, int) {
-	client := &http.Client{}
 	req, err := http.NewRequest(http.MethodGet, url, nil)
 	if err != nil {
 		return nil, http.StatusInternalServerError
 	}
 	req.Header.Set("Content-Type", "application/json")
 
-	result, err := client.Do(req)
+	// Use http.DefaultClient instead of creating a new client
+	// This allows httpmock to intercept the requests in tests
+	result, err := http.DefaultClient.Do(req)
 	if err != nil || result == nil {
 		return nil, http.StatusInternalServerError
 	}

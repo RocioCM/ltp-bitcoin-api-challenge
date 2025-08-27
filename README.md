@@ -1,14 +1,17 @@
-# Golang Developer Assignment
+## Setup and Installation
 
-Develop in Go language a service that will provide an API for retrieval of the Last Traded Price of Bitcoin for the following currency pairs:
+API in Go that provides endpoints for retrieval of the Last Traded Price of Bitcoin for the following currency pairs:
 
 1. BTC/USD
 2. BTC/CHF
 3. BTC/EUR
 
-The request path is: /api/v1/ltp
+The request path is:
 
-The response shall constitute JSON of the following structure:
+- /api/v1/ltp (all pairs)
+- /api/v1/ltp/{pair} (single pair, e.g., BTC-USD)
+
+The response contains a JSON of the following structure:
 
 ```json
 {
@@ -29,15 +32,62 @@ The response shall constitute JSON of the following structure:
 }
 ```
 
-# Requirements:
+### Prerequisites and Requirements
 
-1. The incoming request can done for as for a single pair as well for a list of them
-2. You shall provide time accuracy of the data up to the last minute.
-3. Code shall be hosted in a remote public repository
-4. readme.md includes clear steps to build and run the app
-5. Integration tests
-6. Dockerized application
+- Go 1.21 or newer
+- Docker (for containerization)
 
-# Docs
+### Environment Configuration
 
-The public Kraken API might be used to retrieve the above LTP information [API Documentation](https://docs.kraken.com/rest/#tag/Spot-Market-Data/operation/getTickerInformation) (The values of the last traded price is called “last trade closed”)
+Create a `.env` file in the root directory based on the `env.sample` file, and fill in the required values.
+
+## Running the Project
+
+### Using Docker
+
+1. Build the Docker image:
+
+```bash
+docker build -t challenge-bitcoin-api .
+```
+
+2. Run the Docker container:
+
+```bash
+docker run -p 8080:8080 challenge-bitcoin-api
+```
+
+### Using VS Code Debug
+
+1. Open the project in VS Code
+2. Make sure the Go extension is installed
+3. launch.json file is already configured for debugging
+4. Start debugging by pressing F5 or clicking the green play button in the Debug panel or using the Run menu and selecting "Start Debugging".
+
+### Run tests
+
+To run the tests, you can use the following command:
+
+```bash
+go test ./tests/integration/... -v
+```
+
+## Project Architecture
+
+This project follows Clean Architecture principles with a layered approach:
+
+```
+api/
+├── internal/               # Private application code
+│   └── server/             # Server setup and routes
+├── pkg/                    # Public library code
+│   ├── constants/          # Application constants
+│   ├── domain/             # Domain models and interfaces
+│   └── useCases/           # Application use cases
+│       ├── Handlers/       # Business logic handlers
+│       └── Helpers/        # Utility helpers
+```
+
+## Useful Links
+
+- The public Kraken API is used to retrieve the Bitcoin LTP information [API Documentation](https://docs.kraken.com/rest/#tag/Spot-Market-Data/operation/getTickerInformation)
